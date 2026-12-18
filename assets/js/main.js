@@ -4,11 +4,10 @@
 const CONFIG = {
   email: "pollycreativestudios@gmail.com",
   instagram: "pollycreativestudios",                 // ← handle without the @
-  // Every enquiry is sent to `email` through FormSubmit (no account needed).
-  // The very first submission makes FormSubmit email that inbox an activation
-  // link: click it once and from then on messages arrive directly.
-  // If sending fails (or this is left empty), the form opens a pre-filled email.
-  formEndpoint: "https://formsubmit.co/ajax/pollycreativestudios@gmail.com",
+  // Address of the form service that emails each enquiry to `email`.
+  // Empty = the Send button opens the visitor's email app with the message
+  // pre-filled (also used whenever the service fails or takes over 10 s).
+  formEndpoint: "",
 };
 
 /* ==========================================================================
@@ -194,6 +193,7 @@ form.addEventListener("submit", async (e) => {
     status.textContent = "Sending…";
     try {
       const res = await fetch(CONFIG.formEndpoint, {
+        signal: AbortSignal.timeout(10000),       // never keep a visitor waiting
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
