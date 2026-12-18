@@ -4,10 +4,9 @@
 const CONFIG = {
   email: "pollycreativestudios@gmail.com",
   instagram: "pollycreativestudios",                 // ← handle without the @
-  // Address of the form service that emails each enquiry to `email`.
-  // Empty = the Send button opens the visitor's email app with the message
-  // pre-filled (also used whenever the service fails or takes over 10 s).
-  formEndpoint: "",
+  // Every enquiry is sent through Formspree (form "Website") and emailed to
+  // the address set in the Formspree dashboard, where submissions are also kept.
+  formEndpoint: "https://formspree.io/f/mkjbvvry",
 };
 
 /* ==========================================================================
@@ -188,38 +187,30 @@ form.addEventListener("submit", async (e) => {
   const data = new FormData(form);
   const btn = $("button[type=submit]", form);
 
-  if (CONFIG.formEndpoint) {
-    btn.disabled = true;
-    status.textContent = "Sending…";
-    try {
-      const res = await fetch(CONFIG.formEndpoint, {
-        signal: AbortSignal.timeout(10000),       // never keep a visitor waiting
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name: data.get("name"),
-          email: data.get("email"),
-          message: data.get("message"),
-          _honey: data.get("_honey"),
-          _subject: "New enquiry - " + data.get("name"),
-          _template: "table",
-        }),
-      });
-      const out = await res.json().catch(() => ({}));
-      if (!res.ok || String(out.success) !== "true") throw new Error(out.message || res.status);
-      form.reset();
-      status.textContent = "Thank you — we'll be in touch soon.";
-      return;
-    } catch {
-      // couldn't send from the page: fall back to the visitor's email app below
-    } finally {
-      btn.disabled = false;
-    }
+  btn.disabled = true;
+  status.textContent = "Sending…";
+  try {
+    const res = await fetch(CONFIG.formEndpoint, {
+      signal: AbortSignal.timeout(15000),          // never keep a visitor waiting
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        name: data.get("name"),
+        email: data.get("email"),                  // Formspree uses this as the reply-to
+        message: data.get("message"),
+        _gotcha: data.get("_gotcha"),              // spam trap: bots fill it, people don't see it
+        _subject: "New enquiry - " + data.get("name"),
+      }),
+    });
+    if (!res.ok) throw new Error(res.status);
+    form.reset();
+    status.textContent = "Thank you — we'll be in touch soon.";
+  } catch {
+    status.classList.add("is-error");
+    status.textContent = `Sorry, your message couldn't be sent. Please try again in a moment or write to us at ${CONFIG.email}.`;
+  } finally {
+    btn.disabled = false;
   }
-
-  const body = [`Name: ${data.get("name")}`, `Email: ${data.get("email")}`, "", data.get("message")].join("\n");
-  location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Project enquiry — " + data.get("name"))}&body=${encodeURIComponent(body)}`;
-  status.textContent = `Opening your email app… If nothing opens, write to us at ${CONFIG.email}.`;
 });
 $$("input, textarea", form).forEach((f) => f.addEventListener("input", () => f.closest(".field").classList.remove("has-error")));
 
