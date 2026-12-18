@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polly Creative Studios — Lisbon</title>
+  <meta name="description" content="Polly Creative Studios is an independent creative studio in Lisbon specialising in creative direction, social media management, content creation, events and photography.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <!-- splash plays once per visit; skip it straight away on later page loads -->
+  <script>try{if(sessionStorage.getItem("polly-splash"))document.documentElement.classList.add("no-splash")}catch(e){}</script>
+</head>
+<body>
+  <div class="splash" id="splash" aria-hidden="true"><span class="splash__logo"></span></div>
+
+  <!-- ============ HEADER: logo left, menu stacked top right ============ -->
+  <header class="site-header">
+    <a href="#home" class="logo" aria-label="Polly Creative Studios — home">
+      <span class="logo__img" aria-hidden="true"></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#selected-work" data-page="what">SELECTED WORK</a>
+      <a href="#about-us" data-page="who">ABOUT US</a>
+      <a href="#services" data-page="how">SERVICES</a>
+      <a href="#info" data-page="when">INFO</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ HOME: photo carousel, then all the work below ============ -->
+    <section class="page home" data-page="home" data-title="">
+      <!-- carousel of the five home photos, 5 s each — built in main.js -->
+      <a href="#selected-work" class="home__image" id="home-slides" aria-label="See our work"></a>
+
+      <!-- all work, vertical grid (what used to be the What page) -->
+      <div class="work" id="work">
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ WHO: our photo + text ============ -->
+    <section class="page about" data-page="who" data-title="About us" hidden>
+      <figure class="about__portrait">
+        <img src="assets/img/about-1.jpg" alt="Maria Inês and Gonçalo Pinto standing in the studio">
+      </figure>
+      <div class="about__copy">
+        <p class="lead about__lead">We are Polly Creative Studios.</p>
+        <p>An independent creative studio bringing together creative direction, content creation, photography and social media management.</p>
+        <p>We go beyond creating content. We shape how brands are seen, felt and experienced. From developing ideas and defining visual identities to producing imagery and building meaningful digital communication, we bring each brand's story to life with intention.</p>
+        <p>Our approach combines strategy, creativity and storytelling, with a focus on creating authentic and consistent communication that reflects the identity of every brand we work with.</p>
+        <p>Because we believe that strong brands are built on real stories, told well.</p>
+        <dl class="founders">
+          <div><dt>Maria Inês</dt><dd>Co-Founder &amp; Head of Strategy &amp; Social Media</dd></div>
+          <div><dt>Gonçalo Pinto</dt><dd>Co-Founder &amp; Head of Photography &amp; Production</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ HOW: services ============ -->
+    <section class="page services" data-page="how" data-title="Services" hidden>
+      <h1 class="lead services__title">Creative thinking, visual storytelling and meaningful communication.</h1>
+      <ul class="services__list">
+        <li><b>01 - Creative Direction</b><p>Concepts, ideas and visual identities that shape how a brand is seen and experienced. From the initial vision to the final execution, we bring creative ideas to life through art direction, styling and visual storytelling.</p></li>
+        <li><b>02 - Social Media Management</b><p>Building a brand's presence beyond the feed. From communication strategy and content planning to daily management, we create consistency, strengthen identity and give every brand a clear voice.</p></li>
+        <li><b>03 - Content Creation</b><p>Photo and video made to tell stories and connect with people. From everyday moments to campaigns and product launches, we create thoughtful, natural content that feels true to each brand.</p></li>
+        <li><b>04 - Photography</b><p>Photography across campaigns, editorials, products, interiors, food and portraits. Creating imagery with a strong visual identity, whether in studio or on location.</p></li>
+        <li><b>05 - Events</b><p>Visual coverage for launches, gatherings and special occasions. Capturing the atmosphere, the people and the details through photography and video.</p></li>
+      </ul>
+    </section>
+
+    <!-- ============ WHEN: contact ============ -->
+    <section class="page info" data-page="when" data-title="Info" hidden>
+      <h1 class="lead info__title">When do we start?</h1>
+      <form class="contact" id="contact-form" novalidate>
+        <p hidden><label>Leave this empty <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="f-message">Message</label>
+          <textarea id="f-message" name="message" rows="4" required></textarea>
+        </div>
+        <div class="contact__foot">
+          <button type="submit" class="btn">Send</button>
+          <p class="contact__status" id="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <div class="info__list">
+        <a id="contact-ig" href="#" target="_blank" rel="noopener"><span></span></a>
+        <a id="contact-email" href="#"><span></span></a>
+        <span class="info__place"><span>Lisbon, Portugal</span></span>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/work.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
