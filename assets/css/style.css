@@ -91,8 +91,10 @@ body.is-home .site-header.is-solid .logo__img { filter: none; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--gap) * 1.6) var(--gap); }
 .tile__frame { aspect-ratio: var(--ratio); overflow: hidden; background: #f3f2ef; }
 .tile__frame img, .tile__frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.tile__caption { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: .6rem; }
-.tile__caption span { color: var(--muted); font-size: var(--fs-small); text-align: right; }
+.tile__caption { display: grid; grid-template-columns: minmax(0, max-content) minmax(min-content, 1fr); align-items: baseline; column-gap: 1rem; margin-top: .6rem; }
+/* the client name takes all the room it needs, leaving the areas at least their longest word;
+   a long list of areas wraps on the right */
+.tile__area { color: var(--muted); font-size: var(--fs-small); text-align: right; }
 
 /* ---------- Who: our photo + text ---------- */
 .about { display: grid; grid-template-columns: minmax(0, 26rem) minmax(0, 34rem); justify-content: center; gap: calc(var(--gap) * 2); align-items: center; }
@@ -160,8 +162,8 @@ body.is-home .site-header.is-solid .logo__img { filter: none; }
 @media (max-width: 600px) {
   :root { --header-h: 6.25rem; }
   .grid { gap: 1.5rem .75rem; }
-  .tile__caption { flex-direction: column; gap: 0; }
-  .tile__caption span { text-align: left; }
+  .tile__caption { grid-template-columns: minmax(0, 1fr); }
+  .tile__area { text-align: left; }
   .about { grid-template-columns: 1fr; }
   .about__copy p:first-child { margin-top: 0; }
   .services__list { grid-template-columns: 1fr; gap: 2rem; }

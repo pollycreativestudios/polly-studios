@@ -30,9 +30,9 @@ window.WORK = [
   { src: "assets/img/cc-jonak-2.jpg", category: "content-creation", client: "Jonak Paris", alt: "Gloved hand finishing a Jonak insole against a spinning wheel" },
   { src: "assets/img/cc-jonak-3.jpg", category: "content-creation", client: "Jonak Paris", alt: "Creator photographing the leather cutting line inside the factory" },
   { video: "assets/video/jonak.mp4", src: "assets/video/jonak.jpg", category: "content-creation", client: "Jonak Paris", alt: "Video: the making of the Délice loafer in the factory" },
-  { src: "assets/img/cc-moeza-1.jpg", category: "content-creation", client: "Moeza", alt: "Close-up of a croissant cut open to show its honeycomb crumb" },
-  { src: "assets/img/cc-moeza-2.jpg", category: "content-creation", client: "Moeza", alt: "Tray of pastries on a terracotta chair on asphalt" },
-  { video: "assets/video/moeza.mp4", src: "assets/video/moeza.jpg", category: "content-creation", client: "Moeza", alt: "Video: bakers shaping and weighing bread dough" },
+  { src: "assets/img/cc-moeza-1.jpg", category: "content-creation", client: "Moeza", areas: "Content Creation, Social Media Management", alt: "Close-up of a croissant cut open to show its honeycomb crumb" },
+  { src: "assets/img/cc-moeza-2.jpg", category: "content-creation", client: "Moeza", areas: "Content Creation, Social Media Management", alt: "Tray of pastries on a terracotta chair on asphalt" },
+  { video: "assets/video/moeza.mp4", src: "assets/video/moeza.jpg", category: "content-creation", client: "Moeza", areas: "Content Creation, Social Media Management", alt: "Video: bakers shaping and weighing bread dough" },
   { src: "assets/img/cc-pastrami-1.jpg", category: "content-creation", client: "Let's Pastrami", alt: "Pastrami piled high in a silver coupe under raking light" },
   { src: "assets/img/cc-pastrami-2.jpg", category: "content-creation", client: "Let's Pastrami", alt: "Cook in a navy apron holding a sliced loaf of bread" },
   { src: "assets/img/cc-pastrami-3.jpg", category: "content-creation", client: "Let's Pastrami", alt: "Pastrami sandwich on toasted bread on a silver plate over red velvet" },
@@ -45,8 +45,8 @@ window.WORK = [
   { src: "assets/img/cd-stilllife-1.jpg", category: "content-creation", client: "Still Life", alt: "Soft-boiled egg, tomatoes and cheese on a cobalt blue set" },
 
   /* ---------- CREATIVE DIRECTION ---------- */
-  { src: "assets/img/cd-bobale-1.jpg", category: "creative-direction", client: "Bobalê Bakery", areas: "Creative Direction, Content Creation", alt: "Festive dinner table with candles, pomegranates and desserts" },
-  { video: "assets/video/bobale.mp4", src: "assets/video/bobale.jpg", category: "creative-direction", client: "Bobalê Bakery", areas: "Creative Direction", alt: "Video: Christmas desserts being made and shared at a candlelit dinner" },
+  { src: "assets/img/cd-bobale-1.jpg", category: "creative-direction", client: "Bobalê Bakery", areas: "Creative Direction, Content Creation, Social Media Management", alt: "Festive dinner table with candles, pomegranates and desserts" },
+  { video: "assets/video/bobale.mp4", src: "assets/video/bobale.jpg", category: "creative-direction", client: "Bobalê Bakery", areas: "Creative Direction, Social Media Management", alt: "Video: Christmas desserts being made and shared at a candlelit dinner" },
 
   /* ---------- EVENTS ---------- */
   { src: "assets/img/ev-esquire-1.jpg", category: "events", client: "Esquire Awards × Vitória Mota", alt: "Profile portrait with slicked hair and red lips against a stone wall" },
