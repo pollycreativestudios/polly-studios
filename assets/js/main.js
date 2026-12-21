@@ -83,7 +83,7 @@ addEventListener("resize", onScroll);
   //         at every size, as far as the photo reaches
   const pool = [
     { src: "assets/img/home-stilllife.jpg", size: [1333, 2000], focus: [0.45, 0.56],  alt: "Soft-boiled egg, tomatoes and cheese on a cobalt blue set" },
-    { src: "assets/img/home-sink.jpg",      size: [1333, 2000], focus: [0.49, 0.56],  alt: "Red espresso cups, saucers and cutlery left in a steel kitchen sink" },
+    { src: "assets/img/home-sink.jpg",      size: [1333, 2000], focus: [0.49, 0.43],  alt: "Red espresso cups, saucers and cutlery left in a steel kitchen sink" },
     { src: "assets/img/home-threads.jpg",   size: [1333, 2000], focus: [0.57, 0.56],  alt: "Spools of brown and grey thread on a sewing machine stand in a factory" },
     { src: "assets/img/home-chain.jpg",     size: [2000, 1333], focus: [0.555, 0.50], alt: "A red chain with a black weight hanging against a pale wall corner" },
   ];
