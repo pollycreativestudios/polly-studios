@@ -40,6 +40,8 @@ window.WORK = [
   { video: "assets/video/westwing.mp4", src: "assets/video/westwing.jpg", category: "content-creation", client: "Westwing × Carlos Ferra & Isabela Valadeiros", alt: "Video: a couple at home, reading and relaxing on the sofa" },
   { src: "assets/img/cc-lobby-1.jpg", category: "content-creation", client: "Lobby", alt: "Latte with bunny art and a cinnamon bun on a blue table" },
   { src: "assets/img/cc-lobby-2.jpg", category: "content-creation", client: "Lobby", alt: "Glass of orange wine and green olives on a gold surface" },
+  { src: "assets/img/cc-fermata-1.jpg", category: "content-creation", client: "Fermata", areas: "Content Creation, Social Media Management", alt: "Breakfast of toast, soft-boiled egg, jam and cheese on a clear folding chair on a painted street" },
+  { src: "assets/img/cc-fermata-2.jpg", category: "content-creation", client: "Fermata", areas: "Content Creation, Social Media Management", alt: "Cheese bread and a small dish of red sauce on a steel plate, seen from above" },
   { src: "assets/img/cd-stilllife-1.jpg", category: "content-creation", client: "Still Life", alt: "Soft-boiled egg, tomatoes and cheese on a cobalt blue set" },
 
   /* ---------- CREATIVE DIRECTION ---------- */
