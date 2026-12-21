@@ -78,12 +78,14 @@ addEventListener("resize", onScroll);
 
 /* ---------- Home: carousel of four photos, 5 seconds each ---------- */
 {
-  // focus = the subject of each photo (0–1 across, 0–1 down); it is kept centred on any screen
+  // size = the photo's pixel size, so its framing is known before it loads
+  // focus = its subject (0–1 across, 0–1 down): kept in the centre of the screen
+  //         at every size, as far as the photo reaches
   const pool = [
-    { src: "assets/img/home-stilllife.jpg",   focus: [0.45, 0.61], nudge: 100, alt: "Soft-boiled egg, tomatoes and cheese on a cobalt blue set" },
-    { src: "assets/img/home-sink.jpg",        focus: [0.50, 0.50], alt: "Red espresso cups, saucers and cutlery left in a steel kitchen sink" },
-    { src: "assets/img/home-threads.jpg",     focus: [0.545, 0.55], alt: "Spools of brown and grey thread on a sewing machine stand in a factory" },
-    { src: "assets/img/home-chain.jpg",       focus: [0.555, 0.45], alt: "A red chain with a black weight hanging against a pale wall corner" },
+    { src: "assets/img/home-stilllife.jpg", size: [1333, 2000], focus: [0.45, 0.56],  alt: "Soft-boiled egg, tomatoes and cheese on a cobalt blue set" },
+    { src: "assets/img/home-sink.jpg",      size: [1333, 2000], focus: [0.49, 0.50],  alt: "Red espresso cups, saucers and cutlery left in a steel kitchen sink" },
+    { src: "assets/img/home-threads.jpg",   size: [1333, 2000], focus: [0.57, 0.56],  alt: "Spools of brown and grey thread on a sewing machine stand in a factory" },
+    { src: "assets/img/home-chain.jpg",     size: [2000, 1333], focus: [0.555, 0.50], alt: "A red chain with a black weight hanging against a pale wall corner" },
   ];
   const DELAY = 5000;
   const box = $("#home-slides");
@@ -95,21 +97,23 @@ addEventListener("resize", onScroll);
   const slides = [...box.querySelectorAll("img")];
   const load = (img) => { if (!img.hasAttribute("src")) img.src = img.dataset.src; };
 
-  // centre each photo on its focus point, without ever showing an empty edge
-  const fit = (img, i) => {
-    if (!img.naturalWidth) return;
+  // centre each photo on its focus point, without ever showing an empty edge.
+  // Worked out from the stored size, so it is the same on every visit and never
+  // waits for the photo to load; redone whenever the photo area changes size
+  // (window resize, scrollbar appearing after the splash, phone address bar).
+  const fit = () => {
     const W = box.clientWidth, H = box.clientHeight;
-    const k = Math.max(W / img.naturalWidth, H / img.naturalHeight);
-    const w = img.naturalWidth * k, h = img.naturalHeight * k;
-    const [fx, fy] = pool[i].focus;
-    const x = Math.min(0, Math.max(W - w, W / 2 - fx * w));
-    const y = Math.min(0, Math.max(H - h, H / 2 - fy * h + (pool[i].nudge || 0)));  // nudge = extra px down
-    img.style.objectPosition = `${Math.round(x)}px ${Math.round(y)}px`;
+    if (!W || !H) return;
+    slides.forEach((img, i) => {
+      const [iw, ih] = pool[i].size, [fx, fy] = pool[i].focus;
+      const k = Math.max(W / iw, H / ih), w = iw * k, h = ih * k;
+      const x = Math.min(0, Math.max(W - w, W / 2 - fx * w));
+      const y = Math.min(0, Math.max(H - h, H / 2 - fy * h));
+      img.style.objectPosition = `${Math.round(x)}px ${Math.round(y)}px`;
+    });
   };
-  const fitAll = () => slides.forEach(fit);
-  slides.forEach((img, i) => img.addEventListener("load", () => fit(img, i)));
-  addEventListener("resize", fitAll);
-  fitAll();   // photos already in the cache
+  fit();
+  new ResizeObserver(fit).observe(box);
 
   const first = slides[current];
   const show = () => first.classList.add("is-active");
