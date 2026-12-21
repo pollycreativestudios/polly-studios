@@ -44,7 +44,7 @@ window.WORK = [
 
   /* ---------- CREATIVE DIRECTION ---------- */
   { src: "assets/img/cd-bobale-1.jpg", category: "creative-direction", client: "Bobalê Bakery", areas: "Creative Direction, Content Creation", alt: "Festive dinner table with candles, pomegranates and desserts" },
-  { video: "assets/video/bobale.mp4", src: "assets/video/bobale.jpg", category: "creative-direction", client: "Bobalê Bakery", areas: "Creative Direction, Content Creation", alt: "Video: Christmas desserts being made and shared at a candlelit dinner" },
+  { video: "assets/video/bobale.mp4", src: "assets/video/bobale.jpg", category: "creative-direction", client: "Bobalê Bakery", areas: "Creative Direction", alt: "Video: Christmas desserts being made and shared at a candlelit dinner" },
 
   /* ---------- EVENTS ---------- */
   { src: "assets/img/ev-esquire-1.jpg", category: "events", client: "Esquire Awards × Vitória Mota", alt: "Profile portrait with slicked hair and red lips against a stone wall" },
