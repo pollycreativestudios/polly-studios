@@ -81,9 +81,9 @@ addEventListener("resize", onScroll);
   // focus = the subject of each photo (0–1 across, 0–1 down); it is kept centred on any screen
   const pool = [
     { src: "assets/img/home-stilllife.jpg",   focus: [0.45, 0.61], nudge: 100, alt: "Soft-boiled egg, tomatoes and cheese on a cobalt blue set" },
-    { src: "assets/img/home-cafe.jpg",        focus: [0.43, 0.57], alt: "Sandwich, kombucha and a magazine on a round terracotta café table" },
+    { src: "assets/img/home-sink.jpg",        focus: [0.50, 0.50], alt: "Red espresso cups, saucers and cutlery left in a steel kitchen sink" },
     { src: "assets/img/home-threads.jpg",     focus: [0.545, 0.55], alt: "Spools of brown and grey thread on a sewing machine stand in a factory" },
-    { src: "assets/img/home-pomme.jpg",       focus: [0.54, 0.56], alt: "Hands holding a hand-painted flower mug against a white dress" },
+    { src: "assets/img/home-chain.jpg",       focus: [0.555, 0.45], alt: "A red chain with a black weight hanging against a pale wall corner" },
   ];
   const DELAY = 5000;
   const box = $("#home-slides");
