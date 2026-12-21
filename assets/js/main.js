@@ -57,7 +57,7 @@ function route() {
     else a.removeAttribute("aria-current");
   });
   const title = pages.find((p) => p.dataset.page === page).dataset.title;
-  document.title = title ? `${title} — Polly Creative Studios` : "Polly Creative Studios — Lisbon";
+  document.title = title ? `${title} — Polly Creative Studios` : "Polly Creative Studios";
 }
 addEventListener("hashchange", route);
 
