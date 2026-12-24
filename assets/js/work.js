@@ -18,7 +18,7 @@
 window.CATEGORIES = [
   { id: "content-creation",  label: "Content Creation" },
   { id: "creative-direction", label: "Creative Direction" },
-  { id: "events",            label: "Events" },
+  { id: "events",            label: "Event Coverage" },
   { id: "photography",       label: "Photography" },
   { id: "social-media",      label: "Social Media Management" },
 ];
